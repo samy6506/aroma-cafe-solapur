@@ -1,6 +1,6 @@
 "use client"
 
-import { MapPin, Phone, Clock, Instagram, Facebook, Heart } from "lucide-react"
+import { MapPin, Phone, Clock, Instagram, Facebook, Heart, Code2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const hours = [
@@ -37,7 +37,7 @@ export function Footer() {
               Come Say Hello
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              We&apos;re waiting to serve you the perfect cup of coffee and create unforgettable moments.
+              We're waiting to serve you the perfect cup of coffee and create unforgettable moments.
             </p>
           </div>
 
@@ -54,14 +54,14 @@ export function Footer() {
                 MWJ3+9RH, Budhavar Peth,<br />
                 Solapur, Maharashtra 413002
               </p>
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 className="rounded-xl border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground transition-all"
                 asChild
               >
-                <a 
-                  href="https://maps.google.com/?q=Catena+Coffee+Cafe+Solapur" 
-                  target="_blank" 
+                <a
+                  href="https://maps.google.com/?q=Catena+Coffee+Cafe+Solapur"
+                  target="_blank"
                   rel="noopener noreferrer"
                 >
                   Get Directions
@@ -77,13 +77,12 @@ export function Footer() {
               <h3 className="font-serif text-2xl font-bold text-foreground mb-3">Hours</h3>
               <div className="space-y-2">
                 {hours.map((item) => (
-                  <div 
-                    key={item.day} 
-                    className={`flex justify-between text-sm ${
-                      item.day === currentDay 
-                        ? "text-primary font-semibold" 
+                  <div
+                    key={item.day}
+                    className={`flex justify-between text-sm ${item.day === currentDay
+                        ? "text-primary font-semibold"
                         : "text-muted-foreground"
-                    }`}
+                      }`}
                   >
                     <span>{item.day}</span>
                     <span>{item.time}</span>
@@ -101,25 +100,25 @@ export function Footer() {
               <p className="text-muted-foreground mb-4">
                 Have a question or want to reserve a table? Give us a call!
               </p>
-              <a 
-                href="tel:09561272732" 
+              <a
+                href="tel:09561272732"
                 className="text-2xl font-bold text-foreground hover:text-primary transition-colors"
               >
                 095612 72732
               </a>
-              
+
               <div className="flex gap-3 mt-6">
-                <a 
-                  href="https://instagram.com/catenacoffeesolapur" 
-                  target="_blank" 
+                <a
+                  href="https://instagram.com/catenacoffeesolapur"
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-all"
                 >
                   <Instagram className="w-5 h-5" />
                 </a>
-                <a 
-                  href="https://facebook.com/catenacoffeesolapur" 
-                  target="_blank" 
+                <a
+                  href="https://facebook.com/catenacoffeesolapur"
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-all"
                 >
@@ -131,25 +130,39 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom Bar */}
+      {/* Bottom Bar with Developer Watermark */}
       <div className="bg-foreground/95 text-background">
         <div className="max-w-7xl mx-auto px-4 py-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-4">
+
+            {/* Left: Logo */}
             <div className="flex items-center gap-3">
               <img
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/images-nEqsH45o7yDWA98oQCnY7hBYqHL5tE.jpg"
+                src="/logo1.png"
                 alt="Catena Coffee Logo"
-                className="h-10 w-auto brightness-0 invert"
+                className="h-10 w-auto object-contain brightness-0 invert hover:scale-105 transition-transform duration-300"
               />
             </div>
-            
+
+            {/* Center: Copyright */}
             <p className="text-background/60 text-sm text-center">
               © {new Date().getFullYear()} Catena Coffee Cafe. All rights reserved.
             </p>
-            
-            <p className="text-background/60 text-sm flex items-center gap-1">
-              Made with <Heart className="w-4 h-4 text-red-400 fill-red-400" /> in Solapur
-            </p>
+
+            {/* Right: Your Watermark */}
+            <div className="flex items-center gap-2 text-background/60 text-sm">
+              <Code2 className="w-4 h-4 text-teal-400" />
+              <span>Developed by</span>
+              <a
+                href="https://github.com/samyakg06"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-white hover:text-teal-400 transition-colors duration-300 decoration-teal-400/30 hover:underline underline-offset-4"
+              >
+                Samyak Gaikwad
+              </a>
+            </div>
+
           </div>
         </div>
       </div>
