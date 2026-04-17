@@ -4,6 +4,7 @@ import { MenuSection } from "@/components/menu-section"
 import { GallerySection } from "@/components/gallery-section"
 import { ReviewsSection } from "@/components/reviews-section"
 import { Footer } from "@/components/footer"
+import { FloatingSocials } from "@/components/floating-socials"
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
         <ReviewsSection />
       </section>
       <Footer />
+      <FloatingSocials />
     </main>
   )
 }

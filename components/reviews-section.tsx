@@ -1,6 +1,8 @@
 "use client"
 
-import { Star, Quote } from "lucide-react"
+import { useState } from "react"
+import { Star, Quote, Send } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 interface Review {
   name: string
@@ -11,7 +13,7 @@ interface Review {
   avatar?: string
 }
 
-const reviews: Review[] = [
+const initialReviews: Review[] = [
   {
     name: "Lokesh Upadhye",
     rating: 5,
@@ -70,10 +72,38 @@ function StarRating({ rating }: { rating: number }) {
 }
 
 export function ReviewsSection() {
+  // Setup State for the Live Demo
+  const [reviews, setReviews] = useState(initialReviews)
+  const [newName, setNewName] = useState("")
+  const [newText, setNewText] = useState("")
+  const [newRating, setNewRating] = useState(5)
+
+  // Handle Form Submission
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!newName.trim() || !newText.trim()) return
+
+    const newReviewObj: Review = {
+      name: newName,
+      rating: newRating,
+      text: newText,
+      date: "Just now",
+      highlight: "New Review",
+    }
+
+    // Add new review to the top of the array
+    setReviews([newReviewObj, ...reviews])
+
+    // Clear form
+    setNewName("")
+    setNewText("")
+    setNewRating(5)
+  }
+
   return (
-    <section className="py-20 md:py-32 px-4 bg-secondary/30 relative overflow-hidden">
+    <section id="reviews" className="py-20 md:py-32 px-4 bg-secondary/30 relative overflow-hidden">
       {/* Background decoration */}
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 -left-20 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-accent/10 rounded-full blur-3xl" />
       </div>
@@ -98,43 +128,111 @@ export function ReviewsSection() {
           </div>
         </div>
 
-        {/* Reviews Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {reviews.map((review, index) => (
-            <div
-              key={index}
-              className="group bg-card rounded-2xl p-6 border border-border hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5 relative"
-            >
-              {/* Quote icon */}
-              <Quote className="absolute top-4 right-4 w-8 h-8 text-primary/10 group-hover:text-primary/20 transition-colors" />
-              
-              {/* Header */}
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-teal-400 flex items-center justify-center text-white font-bold text-lg">
-                  {review.name.charAt(0)}
-                </div>
+        {/* Layout Grid: Form on Left, Reviews on Right */}
+        <div className="grid lg:grid-cols-3 gap-8">
+
+          {/* Write a Review Form */}
+          <div className="lg:col-span-1">
+            <div className="bg-card rounded-3xl p-6 border border-border shadow-lg sticky top-24">
+              <h3 className="text-xl font-bold text-foreground mb-6">Write a Review</h3>
+
+              <form onSubmit={handleSubmit} className="space-y-5">
+                {/* Star Selector */}
                 <div>
-                  <h4 className="font-semibold text-foreground">{review.name}</h4>
-                  <p className="text-sm text-muted-foreground">{review.date}</p>
+                  <label className="block text-sm font-medium text-foreground/80 mb-2">Rating</label>
+                  <div className="flex gap-2">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <button
+                        key={star}
+                        type="button"
+                        onClick={() => setNewRating(star)}
+                        className="focus:outline-none transition-transform hover:scale-110"
+                      >
+                        <Star className={`w-7 h-7 ${star <= newRating ? "fill-amber-400 text-amber-400" : "fill-muted text-muted"}`} />
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
 
-              {/* Rating */}
-              <StarRating rating={review.rating} />
-
-              {/* Review Text */}
-              <p className="mt-4 text-foreground/80 leading-relaxed text-sm">
-                {review.text}
-              </p>
-
-              {/* Highlight */}
-              {review.highlight && (
-                <div className="mt-4 inline-block px-3 py-1.5 bg-primary/10 text-primary text-sm font-medium rounded-xl">
-                  {review.highlight}
+                {/* Name Input */}
+                <div>
+                  <label className="block text-sm font-medium text-foreground/80 mb-1">Your Name</label>
+                  <input
+                    type="text"
+                    value={newName}
+                    onChange={(e) => setNewName(e.target.value)}
+                    placeholder="Enter your name"
+                    className="w-full px-4 py-3 bg-background border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-foreground"
+                    required
+                  />
                 </div>
-              )}
+
+                {/* Review Text Input */}
+                <div>
+                  <label className="block text-sm font-medium text-foreground/80 mb-1">Your Experience</label>
+                  <textarea
+                    value={newText}
+                    onChange={(e) => setNewText(e.target.value)}
+                    placeholder="Tell us what you loved..."
+                    rows={4}
+                    className="w-full px-4 py-3 bg-background border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none text-foreground"
+                    required
+                  />
+                </div>
+
+                {/* Submit Button */}
+                <Button
+                  type="submit"
+                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl py-6 gap-2 text-md"
+                >
+                  <Send className="w-4 h-4" />
+                  Post Review
+                </Button>
+              </form>
             </div>
-          ))}
+          </div>
+
+          {/* Reviews List */}
+          <div className="lg:col-span-2">
+            <div className="grid md:grid-cols-2 gap-6 h-[700px] overflow-y-auto pr-2 pb-10" style={{ scrollbarWidth: "thin" }}>
+              {reviews.map((review, index) => (
+                <div
+                  key={index}
+                  className="group bg-card rounded-2xl p-6 border border-border hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5 relative h-fit animate-in fade-in slide-in-from-bottom-4"
+                >
+                  {/* Quote icon */}
+                  <Quote className="absolute top-4 right-4 w-8 h-8 text-primary/10 group-hover:text-primary/20 transition-colors" />
+
+                  {/* Header */}
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-teal-400 flex items-center justify-center text-white font-bold text-lg">
+                      {review.name.charAt(0).toUpperCase()}
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-foreground">{review.name}</h4>
+                      <p className="text-sm text-muted-foreground">{review.date}</p>
+                    </div>
+                  </div>
+
+                  {/* Rating */}
+                  <StarRating rating={review.rating} />
+
+                  {/* Review Text */}
+                  <p className="mt-4 text-foreground/80 leading-relaxed text-sm">
+                    {review.text}
+                  </p>
+
+                  {/* Highlight */}
+                  {review.highlight && (
+                    <div className="mt-4 inline-block px-3 py-1.5 bg-primary/10 text-primary text-sm font-medium rounded-xl">
+                      {review.highlight}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
