@@ -11,7 +11,7 @@ export function FloatingSocials() {
 
                 {/* Instagram Button */}
                 <a
-                    href="https://instagram.com/catenacoffeesolapur"
+                    href="https://instagram.com/aromaterraceresto"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] shadow-lg shadow-pink-500/30 hover:scale-110 hover:-translate-y-1 transition-all duration-300"
@@ -30,7 +30,7 @@ export function FloatingSocials() {
 
                 {/* WhatsApp Button */}
                 <a
-                    href="https://wa.me/919561272732?text=Hi%20Catena%20Coffee!%20I%20am%20looking%20at%20your%20website%20and%20would%20like%20to%20book%20a%20table."
+                    href="https://wa.me/917720914040?text=Hi%20Aroma%20Cafe!%20I%20am%20looking%20at%20your%20website%20and%20would%20like%20to%20book%20a%20table."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="relative flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] shadow-lg shadow-green-500/40 hover:scale-110 hover:-translate-y-1 transition-all duration-300"

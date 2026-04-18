@@ -28,12 +28,12 @@ export function Navbar() {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-black/40 backdrop-blur-md border-b border-white/10 transition-all duration-300">
       <div className="w-full px-6 lg:px-12">
         <div className="flex items-center justify-between h-20">
-          {/* Logo */}
+          {/* Logo - Increased Size Here */}
           <button onClick={() => scrollToSection("#")} className="relative z-10">
             <img
               src="/logo1.png"
-              alt="Catena Coffee Logo"
-              className="h-10 md:h-12 w-auto object-contain hover:scale-105 transition-transform duration-300 brightness-0 invert"
+              alt="Aroma Cafe Logo"
+              className="h-30 md:h-34 w-auto object-contain hover:scale-105 transition-transform duration-300 brightness-0 invert"
             />
           </button>
 
@@ -50,14 +50,14 @@ export function Navbar() {
             ))}
           </div>
 
-          {/* Desktop Call Button */}
+          {/* Desktop Call Button - Updated Number */}
           <div className="hidden md:flex items-center">
             <Button
               size="sm"
               className="bg-teal-500/20 hover:bg-teal-500 text-white border border-teal-400/50 rounded-full gap-2 transition-all duration-300"
               asChild
             >
-              <a href="tel:09561272732">
+              <a href="tel:07720914040">
                 <Phone className="w-4 h-4" />
                 Call Now
               </a>
@@ -88,11 +88,12 @@ export function Navbar() {
               {link.label}
             </button>
           ))}
+          {/* Mobile Call Button - Updated Number */}
           <Button
             className="w-full bg-teal-500 hover:bg-teal-400 text-white rounded-full gap-2 mt-6 shadow-lg shadow-teal-500/20"
             asChild
           >
-            <a href="tel:09561272732">
+            <a href="tel:07720914040">
               <Phone className="w-4 h-4" />
               Call Now
             </a>

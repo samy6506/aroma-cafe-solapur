@@ -15,46 +15,46 @@ interface Review {
 
 const initialReviews: Review[] = [
   {
-    name: "Lokesh Upadhye",
+    name: "Rahul Kshirsagar",
     rating: 5,
-    text: "When I first entered this cafe, the calming green effect of the turquoise interior really caught my eye. The wall art was not only soothing, but the pastel colours gave off an oddly satisfying effect. I highly recommend visitors to try 'Catena fries' as they were exotically topped with varied sauces.",
-    highlight: "Overall a 9/10 experience",
-    date: "2 years ago"
-  },
-  {
-    name: "Raghavendra Tadwalkar",
-    rating: 5,
-    text: "Excellent quality food. Ambience is very good. Cost is reasonable, quality and quantity wise it's OK.",
-    highlight: "Food: 5/5 | Atmosphere: 5/5",
+    text: "Wonderful food and a wonderful experience! Aroma truly makes our birthdays memorable every time. A special thanks to the team for managing everything so smoothly. Highly recommended!",
+    highlight: "Memorable Experience",
     date: "4 months ago"
   },
   {
-    name: "Aarati Kavalgi",
+    name: "Aakash Kulkarni",
     rating: 5,
-    text: "Awesome ambience... Enchantingly Delicious food... A city view worth not to miss... Perfect hangout place with your gang!",
-    highlight: "Perfect hangout place",
-    date: "2 years ago"
+    text: "This place is one of the best dining restaurant in Solapur. It has a dedicated children's play area and best ambience due to roof top. A party hall on the top floor is one of another good arrangements.",
+    highlight: "Best Dining Restaurant",
+    date: "5 months ago"
   },
   {
-    name: "CA Raviraj Deshmukh",
-    rating: 5,
-    text: "Best cafe right in the middle of the city. Great ambiance with good quality food. Must visit.",
-    highlight: "Best cafe in the city",
-    date: "2 years ago"
-  },
-  {
-    name: "Akash Surve",
+    name: "saima shareef",
     rating: 4,
-    text: "Good café in Solapur! Feel good food. Hot chocolate was very nice. Good atmosphere! RECOMMENDED for friends, family, everyone! It's Pure Vegetarian and placed on terrace of Hotel Orient Elite!",
+    text: "Authentic taste and delicious food.... Serving portions are satisfactory, unlike small portions as we find at many high end restaurants usually... For Vegetarians it's a good place to go.",
     highlight: "Highly recommend for vegetarians",
-    date: "2 years ago"
+    date: "5 months ago"
   },
   {
-    name: "Crimson Brat",
+    name: "Aditya Sarkar",
     rating: 5,
-    text: "Crazy spot for hangout with friends and also the food, so good that you would visit again and again!",
-    highlight: "You would visit again and again",
-    date: "6 months ago"
+    text: "Nice experience. The food we ordered were very tasty and delicious. The atmosphere and ambiance were great. We took some photos. It’s a must visit restaurant whenever you’re in Solapur.",
+    highlight: "Food: 5/5 | Atmosphere: 5/5",
+    date: "1 year ago"
+  },
+  {
+    name: "Niraj Mehta",
+    rating: 5,
+    text: "Beautiful terrace restaurant.. menu is good and covers most of the authentic dishes. Food tastes aromatic as the name suggests! Great seating at multiple zones! A must visit restaurant for good quality of food in solapur !!!",
+    highlight: "Beautiful Terrace",
+    date: "3 years ago"
+  },
+  {
+    name: "Amitkumar Bachuwar",
+    rating: 5,
+    text: "This is a great opportunity for all Solapurkar to experience Fine Dinning. Ambience : Excellent, lots of space to spend quality time with Family and Friends. Food : Good, as most the dishes that I have tasted are Veg.",
+    highlight: "Fine Dining Experience",
+    date: "3 years ago"
   },
 ]
 
@@ -122,8 +122,8 @@ export function ReviewsSection() {
                   <Star key={i} className={`w-5 h-5 ${i < 4 ? "fill-amber-400 text-amber-400" : "fill-amber-400/50 text-amber-400/50"}`} />
                 ))}
               </div>
-              <span className="font-bold text-foreground text-lg">4.2</span>
-              <span className="text-muted-foreground">• 176 reviews</span>
+              <span className="font-bold text-foreground text-lg">4.3</span>
+              <span className="text-muted-foreground">• 1,781 reviews</span>
             </div>
           </div>
         </div>

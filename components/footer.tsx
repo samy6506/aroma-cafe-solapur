@@ -4,13 +4,13 @@ import { MapPin, Phone, Clock, Instagram, Facebook, Heart, Code2 } from "lucide-
 import { Button } from "@/components/ui/button"
 
 const hours = [
-  { day: "Monday", time: "9 AM – 11 PM" },
-  { day: "Tuesday", time: "9 AM – 11 PM" },
-  { day: "Wednesday", time: "9 AM – 11 PM" },
-  { day: "Thursday", time: "9 AM – 11 PM" },
-  { day: "Friday", time: "9 AM – 11 PM" },
-  { day: "Saturday", time: "9 AM – 11 PM" },
-  { day: "Sunday", time: "9 AM – 11 PM" },
+  { day: "Monday", time: "11 AM – 11 PM" },
+  { day: "Tuesday", time: "11 AM – 11 PM" },
+  { day: "Wednesday", time: "11 AM – 11 PM" },
+  { day: "Thursday", time: "11 AM – 11 PM" },
+  { day: "Friday", time: "11 AM – 11 PM" },
+  { day: "Saturday", time: "11 AM – 11 PM" },
+  { day: "Sunday", time: "11 AM – 11 PM" },
 ]
 
 export function Footer() {
@@ -22,8 +22,8 @@ export function Footer() {
       <div className="relative">
         <div className="absolute inset-0">
           <img
-            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/unnamed%20%281%29-ZiGNNWcl6rXv5XsTpZhvQnOumVWAix.webp"
-            alt="Catena Coffee Cafe interior"
+            src="/aroma-4.webp"
+            alt="Aroma Cafe rooftop evening view"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-background via-background/95 to-background/80" />
@@ -37,7 +37,7 @@ export function Footer() {
               Come Say Hello
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              We're waiting to serve you the perfect cup of coffee and create unforgettable moments.
+              We're waiting to serve you the perfect classic dishes and create unforgettable moments.
             </p>
           </div>
 
@@ -50,9 +50,8 @@ export function Footer() {
               </div>
               <h3 className="font-serif text-2xl font-bold text-foreground mb-3">Location</h3>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                Located in Hotel Orient Elite<br />
-                MWJ3+9RH, Budhavar Peth,<br />
-                Solapur, Maharashtra 413002
+                Plot no 9/10, Jule, <br />
+                Solapur, Maharashtra 413004
               </p>
               <Button
                 variant="outline"
@@ -60,7 +59,7 @@ export function Footer() {
                 asChild
               >
                 <a
-                  href="https://maps.google.com/?q=Catena+Coffee+Cafe+Solapur"
+                  href="https://www.google.com/maps?gs_lcrp=EgZjaHJvbWUqBggAEEUYOzIGCAAQRRg7MgoIARAAGIAEGKIEMgoIAhAAGKIEGIkFMgoIAxAAGIAEGKIEMgcIBBAAGO8FMgoIBRAAGIAEGKIE0gEIMTgwN2owajeoAgCwAgA&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KTnO4FcD2sU7MZCz9KShVbZ6&daddr=Plot+no+9/10,+Jule,+Solapur,+Maharashtra+413004"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -80,8 +79,8 @@ export function Footer() {
                   <div
                     key={item.day}
                     className={`flex justify-between text-sm ${item.day === currentDay
-                        ? "text-primary font-semibold"
-                        : "text-muted-foreground"
+                      ? "text-primary font-semibold"
+                      : "text-muted-foreground"
                       }`}
                   >
                     <span>{item.day}</span>
@@ -101,15 +100,15 @@ export function Footer() {
                 Have a question or want to reserve a table? Give us a call!
               </p>
               <a
-                href="tel:09561272732"
+                href="tel:07720914040"
                 className="text-2xl font-bold text-foreground hover:text-primary transition-colors"
               >
-                095612 72732
+                077209 14040
               </a>
 
               <div className="flex gap-3 mt-6">
                 <a
-                  href="https://instagram.com/catenacoffeesolapur"
+                  href="https://instagram.com/aromacafesolapur"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-all"
@@ -117,7 +116,7 @@ export function Footer() {
                   <Instagram className="w-5 h-5" />
                 </a>
                 <a
-                  href="https://facebook.com/catenacoffeesolapur"
+                  href="https://www.facebook.com/aromarestobar/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-all"
@@ -132,21 +131,21 @@ export function Footer() {
 
       {/* Bottom Bar with Developer Watermark */}
       <div className="bg-foreground/95 text-background">
-        <div className="max-w-7xl mx-auto px-4 py-8">
+        <div className="max-w-7xl mx-auto px-4 py-2">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-4">
 
             {/* Left: Logo */}
             <div className="flex items-center gap-3">
               <img
                 src="/logo1.png"
-                alt="Catena Coffee Logo"
-                className="h-10 w-auto object-contain brightness-0 invert hover:scale-105 transition-transform duration-300"
+                alt="Aroma Cafe Logo"
+                className="h-24 md:h-28 w-auto object-contain brightness-0 invert hover:scale-105 transition-transform duration-300"
               />
             </div>
 
             {/* Center: Copyright */}
             <p className="text-background/60 text-sm text-center">
-              © {new Date().getFullYear()} Catena Coffee Cafe. All rights reserved.
+              © {new Date().getFullYear()} Aroma Cafe. All rights reserved.
             </p>
 
             {/* Right: Your Watermark */}

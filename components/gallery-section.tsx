@@ -2,33 +2,33 @@
 
 const images = [
   {
-    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/unnamed%20%282%29-tf1B28Ci3Lo7egNBjSKXB0IButpdHI.webp",
-    alt: "Beautiful floral wall mural with sage green seating",
+    src: "/aroma-1.webp",
+    alt: "Aroma Cafe's signature floral wall with elegant lighting",
     span: "md:col-span-2 md:row-span-2"
   },
   {
-    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/unnamed-tRj37Gad3oFfN6ORgjcbyXvcapB3v8.webp",
-    alt: "Mediterranean wall art with blue shutters and flowers",
+    src: "/aroma-2.webp",
+    alt: "Beautiful open-air rooftop seating with comfortable sofas",
     span: ""
   },
   {
-    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/unnamed%20%286%29-JHtPYEzPicEZM53f82Naes6BGKpb8u.webp",
-    alt: "Pizza and shake on table",
+    src: "/aroma-3.webp",
+    alt: "Cozy bamboo-roof dining area perfect for family gatherings",
     span: ""
   },
   {
-    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/unnamed%20%285%29-Yn3l6owpGYwfehRC4kzXT6w7myJhaY.webp",
-    alt: "Delicious spread of pasta, momos and dessert",
+    src: "/aroma-4.webp",
+    alt: "Evening rooftop ambiance with warm string lights",
     span: "md:col-span-2"
   },
   {
-    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/unnamed%20%284%29-q54B3ahjHaUeFPt95M3mRkbWxAllDm.webp",
-    alt: "Catena Coffee branded cups",
+    src: "/aroma-5.webp",
+    alt: "Intimate canopy seating with warm, atmospheric lighting",
     span: ""
   },
   {
-    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/unnamed%20%283%29-PuAweCc8lDlmCxCwckfv4JvWA82zFS.webp",
-    alt: "Grilled cheese sandwich",
+    src: "/aroma-6.webp",
+    alt: "The 'Dark Room' lounge featuring vibrant neon wall art",
     span: ""
   },
 ]
@@ -61,7 +61,7 @@ export function GallerySection() {
                 alt={image.alt}
                 className="w-full h-full object-cover aspect-square transition-transform duration-700 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
                 <p className="text-white text-sm font-medium">{image.alt}</p>
               </div>
@@ -74,12 +74,12 @@ export function GallerySection() {
           <p className="text-muted-foreground">
             Follow us on Instagram{" "}
             <a 
-              href="https://instagram.com/catenacoffeesolapur" 
+              href="https://instagram.com/aromaterraceresto" 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-primary font-semibold hover:underline"
             >
-              @catenacoffeesolapur
+              @aromaterraceresto
             </a>
           </p>
         </div>
