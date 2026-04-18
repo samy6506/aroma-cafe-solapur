@@ -1,63 +1,91 @@
 "use client"
 
 import { useState } from "react"
-import { Badge } from "@/components/ui/badge"
-import { Flame, Star } from "lucide-react"
+import { Flame, Star, Utensils } from "lucide-react"
 
-type MenuCategory = "all" | "soups" | "veg_starters" | "paneer_mushroom" | "corn_starters" | "non_veg"
+type MenuCategory = "all" | "soups" | "veg_starters" | "mushroom_corn" | "paneer" | "non_veg"
 
 interface MenuItem {
   name: string
   price: string
   category: MenuCategory
   isBestSeller?: boolean
-  image?: string
+  isVeg: boolean
 }
 
 const menuItems: MenuItem[] = [
-  // Soups
-  { name: "Veg Manchow Soup", price: "₹150", category: "soups", isBestSeller: true, image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&q=80" },
-  { name: "Cream of Tomato", price: "₹150", category: "soups", image: "https://images.unsplash.com/photo-1547592180-85f173990554?w=400&q=80" },
-  { name: "Cream of Broccoli", price: "₹170", category: "soups", image: "https://images.unsplash.com/photo-1604152135912-04a022e23696?w=400&q=80" },
-  { name: "Chicken Sweet Corn Soup", price: "₹190", category: "soups", isBestSeller: true, image: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=400&q=80" },
-  { name: "Seafood Chowder", price: "₹200", category: "soups", image: "https://images.unsplash.com/photo-1604328698692-f76ea9498e76?w=400&q=80" },
+  // SOUPS - VEG
+  { name: "Cream of Tomato", price: "150", category: "soups", isVeg: true },
+  { name: "Lemon Basil Soup", price: "150", category: "soups", isVeg: true },
+  { name: "Sweet Corn Soup", price: "150", category: "soups", isVeg: true },
+  { name: "Hot N Sour Soup", price: "150", category: "soups", isVeg: true },
+  { name: "Manchow Soup", price: "150", category: "soups", isVeg: true, isBestSeller: true },
+  { name: "Mushroom Soup", price: "150", category: "soups", isVeg: true },
+  { name: "Cream of Veg", price: "150", category: "soups", isVeg: true },
+  { name: "Veg Clear Soup", price: "150", category: "soups", isVeg: true },
+  { name: "Lemon Coriander Soup", price: "150", category: "soups", isVeg: true },
+  { name: "Cream of Broccoli", price: "170", category: "soups", isVeg: true },
 
-  // Veg Starters
-  { name: "Peri Peri French Fries", price: "₹175", category: "veg_starters", image: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=400&q=80" },
-  { name: "Hara Bhara Kebab", price: "₹200", category: "veg_starters", isBestSeller: true, image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80" },
-  { name: "Honey Chilli Potato", price: "₹200", category: "veg_starters", image: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=400&q=80" },
-  { name: "Malai Broccoli", price: "₹250", category: "veg_starters", image: "https://images.unsplash.com/photo-1604152135912-04a022e23696?w=400&q=80" },
-  { name: "Veg Crispy", price: "₹200", category: "veg_starters", image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400&q=80" },
+  // SOUPS - NON VEG
+  { name: "Egg Drop Soup", price: "170", category: "soups", isVeg: false },
+  { name: "Cream of Chicken", price: "170", category: "soups", isVeg: false },
+  { name: "Chicken Clear Soup", price: "170", category: "soups", isVeg: false },
+  { name: "Chicken Manchow", price: "170", category: "soups", isVeg: false, isBestSeller: true },
+  { name: "Chicken Hot N Sour", price: "180", category: "soups", isVeg: false },
+  { name: "Chicken Sweet Corn Soup", price: "190", category: "soups", isVeg: false },
+  { name: "Seafood Chowder", price: "200", category: "soups", isVeg: false },
 
-  // Paneer & Mushroom
-  { name: "Mushroom Chilli", price: "₹300", category: "paneer_mushroom", image: "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=400&q=80" },
-  { name: "Mushroom Tikka", price: "₹300", category: "paneer_mushroom", isBestSeller: true, image: "https://images.unsplash.com/photo-1599487405270-81594ae8b0c8?w=400&q=80" },
-  { name: "Paneer Tikka", price: "₹250", category: "paneer_mushroom", isBestSeller: true, image: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&q=80" },
-  { name: "Paneer Chilli", price: "₹250", category: "paneer_mushroom", image: "https://images.unsplash.com/photo-1551326844-4df70f78d0e9?w=400&q=80" },
-  { name: "Butter Garlic Paneer", price: "₹250", category: "paneer_mushroom", image: "https://images.unsplash.com/photo-1628294895950-9805252327bc?w=400&q=80" },
+  // VEG STARTERS
+  { name: "Peanuts (Plain/Fry)", price: "30/50", category: "veg_starters", isVeg: true },
+  { name: "Masala Papad", price: "80", category: "veg_starters", isVeg: true },
+  { name: "French Fries", price: "140", category: "veg_starters", isVeg: true },
+  { name: "Peri Peri French Fries", price: "175", category: "veg_starters", isVeg: true },
+  { name: "Veg Manchurian", price: "200", category: "veg_starters", isVeg: true },
+  { name: "Hara Bhara Kebab", price: "200", category: "veg_starters", isVeg: true, isBestSeller: true },
+  { name: "Honey Chilli Potato", price: "200", category: "veg_starters", isVeg: true },
+  { name: "Veg Crispy", price: "200", category: "veg_starters", isVeg: true, isBestSeller: true },
+  { name: "Tandoori Gobi", price: "200", category: "veg_starters", isVeg: true },
+  { name: "Malai Broccoli", price: "250", category: "veg_starters", isVeg: true },
 
-  // Corn Starters
-  { name: "Crispy Corn", price: "₹240", category: "corn_starters", isBestSeller: true, image: "https://images.unsplash.com/photo-1599042614945-8c764e525164?w=400&q=80" },
-  { name: "Corn Cheese Balls", price: "₹240", category: "corn_starters", image: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=400&q=80" },
-  { name: "Baby Corn Chilli", price: "₹240", category: "corn_starters", image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400&q=80" },
-  { name: "Corn Sheekh Kebab", price: "₹240", category: "corn_starters", image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80" },
+  // MUSHROOM & CORN
+  { name: "Mushroom Chilli", price: "300", category: "mushroom_corn", isVeg: true },
+  { name: "Mushroom Tikka", price: "300", category: "mushroom_corn", isVeg: true, isBestSeller: true },
+  { name: "Thai Mushroom", price: "300", category: "mushroom_corn", isVeg: true },
+  { name: "Corn Cheese Toast", price: "200", category: "mushroom_corn", isVeg: true },
+  { name: "Corn Sheekh Kebab", price: "240", category: "mushroom_corn", isVeg: true },
+  { name: "Crispy Corn", price: "240", category: "mushroom_corn", isVeg: true, isBestSeller: true },
+  { name: "Baby Corn Chilli", price: "240", category: "mushroom_corn", isVeg: true },
+  { name: "Corn Cheese Balls", price: "240", category: "mushroom_corn", isVeg: true },
 
-  // Non-Veg Starters
-  { name: "Chicken Lollypop", price: "₹320", category: "non_veg", isBestSeller: true, image: "https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=400&q=80" },
-  { name: "Chicken Tikka", price: "₹320", category: "non_veg", image: "https://images.unsplash.com/photo-1599487405270-81594ae8b0c8?w=400&q=80" },
-  { name: "Barbeque Chicken Wings", price: "₹320", category: "non_veg", isBestSeller: true, image: "https://images.unsplash.com/photo-1524114664604-cd8133cd67ad?w=400&q=80" },
-  { name: "Chicken Afghani", price: "₹320", category: "non_veg", image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400&q=80" },
-  { name: "Mutton Ghee Roast", price: "₹400", category: "non_veg", image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400&q=80" },
-  { name: "Chicken 65", price: "₹300", category: "non_veg", image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80" },
+  // PANEER SPECIALS
+  { name: "Paneer Chilli", price: "250", category: "paneer", isVeg: true },
+  { name: "Paneer Tikka", price: "250", category: "paneer", isVeg: true, isBestSeller: true },
+  { name: "Paneer Pahadi", price: "250", category: "paneer", isVeg: true },
+  { name: "Lasooni Paneer Tikka", price: "250", category: "paneer", isVeg: true },
+  { name: "Malai Paneer Tikka", price: "250", category: "paneer", isVeg: true },
+  { name: "Butter Garlic Paneer", price: "250", category: "paneer", isVeg: true },
+  { name: "Bahu Rang Paneer Tikka", price: "250", category: "paneer", isVeg: true },
+
+  // NON-VEG APPETIZERS
+  { name: "Chicken 65", price: "300", category: "non_veg", isVeg: false },
+  { name: "Chicken Tikka", price: "320", category: "non_veg", isVeg: false, isBestSeller: true },
+  { name: "Chicken Chilli", price: "320", category: "non_veg", isVeg: false },
+  { name: "Barbeque Chicken Wings", price: "320", category: "non_veg", isVeg: false, isBestSeller: true },
+  { name: "Chicken Lollypop", price: "320", category: "non_veg", isVeg: false, isBestSeller: true },
+  { name: "Chicken Sheekh Kebab", price: "320", category: "non_veg", isVeg: false },
+  { name: "Chicken Peri Peri Tikka", price: "320", category: "non_veg", isVeg: false },
+  { name: "Chicken Afghani", price: "320", category: "non_veg", isVeg: false },
+  { name: "Mutton Sheekh Kebab", price: "400", category: "non_veg", isVeg: false },
+  { name: "Mutton Ghee Roast", price: "400", category: "non_veg", isVeg: false, isBestSeller: true },
 ]
 
 const categories: { key: MenuCategory; label: string }[] = [
-  { key: "all", label: "All Items" },
+  { key: "all", label: "Full Menu" },
   { key: "soups", label: "Soups" },
   { key: "veg_starters", label: "Veg Starters" },
-  { key: "paneer_mushroom", label: "Paneer & Mushroom" },
-  { key: "corn_starters", label: "Corn Starters" },
-  { key: "non_veg", label: "Non-Veg Starters" },
+  { key: "mushroom_corn", label: "Mushroom & Corn" },
+  { key: "paneer", label: "Paneer" },
+  { key: "non_veg", label: "Non-Veg" },
 ]
 
 export function MenuSection() {
@@ -68,88 +96,73 @@ export function MenuSection() {
     : menuItems.filter(item => item.category === activeCategory)
 
   return (
-    <section id="menu" className="py-20 md:py-32 px-4 bg-background">
-      <div className="max-w-7xl mx-auto">
+    <section id="menu" className="py-20 bg-[#0a0a0a] text-white">
+      <div className="max-w-4xl mx-auto px-6">
         {/* Header */}
-        <div className="text-center mb-12">
-          <span className="text-primary font-medium tracking-wider uppercase text-sm">Our Menu</span>
-          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mt-3 mb-4">
-            Taste The Best From The Rest
+        <div className="mb-12">
+          <h2 className="font-serif text-4xl md:text-5xl font-bold mb-4">
+            Taste The <span className="text-orange-500">Best</span> From The Rest
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Experience our wide range of classic food options brimming with outstanding taste.
-            From comforting soups to sizzling tandoori appetizers, every dish is crafted to perfection.
+          <div className="h-1 w-20 bg-teal-500 rounded-full mb-6" />
+          <p className="text-gray-400 font-light">
+            Solapur's favorite multi-cuisine experience.
           </p>
         </div>
 
-        {/* Category Filters */}
-        <div className="flex flex-wrap justify-center gap-2 md:gap-3 mb-12">
+        {/* Category Navbar */}
+        <div className="flex overflow-x-auto gap-2 pb-8 no-scrollbar sticky top-20 z-30 bg-[#0a0a0a]/80 backdrop-blur-md -mx-2 px-2">
           {categories.map((cat) => (
             <button
               key={cat.key}
               onClick={() => setActiveCategory(cat.key)}
-              className={`px-5 py-2.5 rounded-2xl text-sm font-medium transition-all duration-300 ${activeCategory === cat.key
-                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25"
-                  : "bg-card text-muted-foreground hover:bg-secondary hover:text-secondary-foreground border border-border"
+              className={`whitespace-nowrap px-5 py-2 rounded-full text-xs font-bold transition-all border ${activeCategory === cat.key
+                  ? "bg-white text-black border-white"
+                  : "bg-transparent border-white/20 text-gray-400 hover:border-white"
                 }`}
             >
-              {cat.label}
+              {cat.label.toUpperCase()}
             </button>
           ))}
         </div>
 
-        {/* Menu Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {/* List Items */}
+        <div className="space-y-1">
           {filteredItems.map((item, index) => (
             <div
               key={index}
-              className="group bg-card rounded-2xl overflow-hidden border border-border hover:shadow-xl hover:shadow-primary/10 transition-all duration-500 hover:-translate-y-1"
+              className="group flex items-center justify-between py-4 border-b border-white/5 hover:bg-white/[0.02] transition-colors px-2 -mx-2 rounded-xl"
             >
-              {/* Image */}
-              <div className="relative h-48 overflow-hidden">
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent" />
+              <div className="flex items-center gap-4 flex-1">
+                {/* Minimal Indicator */}
+                <div className={`w-3 h-3 rounded-full border ${item.isVeg ? 'border-green-600' : 'border-red-600'} flex items-center justify-center shrink-0`}>
+                  <div className={`w-1 h-1 rounded-full ${item.isVeg ? 'bg-green-600' : 'bg-red-600'}`} />
+                </div>
 
-                {item.isBestSeller && (
-                  <Badge className="absolute top-3 left-3 bg-amber-500 text-white border-0 gap-1">
-                    <Flame className="w-3 h-3" />
-                    Best Seller
-                  </Badge>
-                )}
+                <div className="flex flex-col">
+                  <h3 className="text-lg font-medium group-hover:text-teal-400 transition-colors flex items-center gap-2">
+                    {item.name}
+                    {item.isBestSeller && <Flame className="w-3 h-3 text-orange-500" />}
+                  </h3>
+                </div>
               </div>
 
-              {/* Content */}
-              <div className="p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-semibold text-foreground text-lg leading-tight group-hover:text-primary transition-colors">
-                    {item.name}
-                  </h3>
-                  <span className="text-primary font-bold whitespace-nowrap">
-                    {item.price}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-1 mt-3 text-amber-500">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-3.5 h-3.5 fill-current" />
-                  ))}
-                </div>
+              <div className="flex items-center gap-6">
+                <span className="text-xl font-light tracking-tighter">
+                  <span className="text-teal-500 text-sm mr-1">₹</span>
+                  {item.price}
+                </span>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Price Note */}
-        <div className="text-center mt-12">
-          <p className="text-muted-foreground text-sm">
-            Average price per person: ₹200 - ₹500 • Ask our staff for the chef's special recommendations!
-          </p>
+        {/* Footer Note */}
+        <div className="mt-16 text-center text-[10px] text-gray-600 uppercase tracking-[0.2em] flex items-center justify-center gap-3">
+          <div className="h-px w-8 bg-white/10" />
+          Aroma Quality Assurance
+          <div className="h-px w-8 bg-white/10" />
         </div>
       </div>
     </section>
   )
-}
+} 
